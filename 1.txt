@@ -1,0 +1,210 @@
+//include all needed libs
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+#include <ctype.h>
+
+//colores
+#define RED "\e[1;31m"
+#define GRN "\e[0;32m"
+#define YEL "\e[1;33m"
+#define YELLOW "\e[0;33m"
+#define BLU "\e[0;34m"
+#define WHT "\e[0;36m"
+#define reset "\e[0m"
+
+//define max vlues
+#define Max_animal 200
+#define Max 50
+
+int Total_animaux = 20;
+
+typedef struct {
+    int  Id;
+    char Nom [Max];
+    char Espece [Max];
+    int  Age ;
+    char Habitat [Max];
+    int  Poids;
+    char Categorie [Max];
+    char Date_Inscripsion [];
+}Animal;
+int ProchaineId = 1;
+Animal Animaux [Max_animal];
+
+void Ajout(){
+    int choix , Choix_categorie;
+    int flag = 0;
+    time_t Inscription;
+    time(&Inscription);
+
+    do{
+    printf("entre le nom d'animal :");
+    scanf(" %[^\n]",Animaux[Total_animaux].Nom);
+    }while(strlen(Animaux[Total_animaux].Nom)<3);
+
+    printf("entre l'espece d'animal :");
+    scanf(" %[^\n]",Animaux[Total_animaux].Espece);
+    do{
+    printf("entre l'age d'animal :");
+    scanf("%d",Animaux[Total_animaux].Age);
+    }while(Animaux[Total_animaux].Age<=0 || Animaux[Total_animaux].Age>100);
+
+    printf("1 pour desert : 2 pour savane : 3 pour jungle \n");
+    printf("4 pour la mer : 5 pour prairi : 6 pour autre \n");
+    do{ printf("entre l'habitat d'animal :");
+    scanf("%d",&choix);
+
+    switch(choix){
+        case 1 : {
+            strcpy(Animaux[Total_animaux].Habitat,"desert");
+            flag = 1;
+        break;
+        };
+        case 2 : {
+            strcpy(Animaux[Total_animaux].Habitat,"savan");
+            flag = 1;
+        break;
+        };
+        case 3 : {
+            strcpy(Animaux[Total_animaux].Habitat,"jungle");
+            flag = 1;
+        break;
+        };
+        case 4 : {
+            strcpy(Animaux[Total_animaux].Habitat,"la mer");
+            flag = 1;
+        break;
+        };
+        case 5 : {
+            strcpy(Animaux[Total_animaux].Habitat,"prairi");
+            flag = 1;
+        break;
+        };
+        case 6 : {
+            strcpy(Animaux[Total_animaux].Habitat,"autre");
+            flag = 1;
+        break;
+        };
+        default :{printf("choix invalide!!");}
+        }
+    }while(flag==0);
+
+    do {
+    printf("entre le poids d'animal:");
+    scanf("%d",&Animaux[Total_animaux].Poids);
+    }while(Animaux[Total_animaux].Poids<0);
+
+    flag = 0 ;
+
+    do {
+    printf("1 pour carnivores : 2 pour herbivores : 3 omnivores\n");
+    printf("entre la categorie d'animal :");
+    scanf("%d",&Choix_categorie);
+    switch(Choix_categorie){
+        case 1 : {
+            strcpy(Animaux[Total_animaux].Categorie,"carnivores");
+            flag = 1;
+            break;
+        };
+
+        case 2 : {
+            strcpy(Animaux[Total_animaux].Categorie,"herbivores");
+            flag = 1;
+        };
+
+        case 3 : {
+            strcpy(Animaux[Total_animaux].Categorie,"omnivores");
+            flag = 1;
+        };
+
+        default : {
+            printf("invalide choix!!");
+        };
+    }
+    }while(flag==0);
+
+    Animaux[Total_animaux].Id = ProchaineId++;
+    
+    strcpy(Animaux[Total_animaux].Date_Inscripsion,ctime(&Inscription));
+
+
+}
+void Ajouter (){
+}
+
+
+
+
+
+
+FILE *animaux;
+
+int main()
+{
+    int n =1;
+   // do{
+   animaux = fopen("animaux.csv","w");
+
+    printf(YELLOW);
+    printf("t\t\t\t\t\.-') _ \n");
+    printf("t\t\t\t\t\t\  (  OO) )             \n");
+    printf("t\t\t\t\t\t\,(_)----. .-'),-----.  .-'),-----. \n");
+    printf("t\t\t\t\t\t\|       |( OO'  .-.  '( OO'  .-.  '\n");
+    printf("t\t\t\t\t\t\'--.   / /   |  | |  |/   |  | |  |\n");
+    printf("t\t\t\t\t\t\(_/   /  \_) |  |\|  |\_) |  |\|  |\n");
+    printf("t\t\t\t\t\t\ /   /___  \ |  | |  |  \ |  | |  |\n");
+    printf("t\t\t\t\t\t\|        |  `'  '-'  '   `'  '-'  '\n");
+    printf("t\t\t\t\t\t\`--------'    `-----'      `-----'\n");
+    printf("\t\t\t\t\t\t\**\n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  1-AJOUTER PLAYERS      \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  2-AFFICHER PLAYERS     \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  3-RECHERCHE PLAYERS    \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  4-MODIFIER PLAYERS     \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  5-SUPPRIMER PLAYERS    \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  6-STATISTICS           \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t  0-QUITTER LE PROGRAM   \n");
+    printf("\t\t\t\t\t\t                         \n");
+    printf("\t\t\t\t\t\t**\n\n");
+    printf(WHT"\t\t\t\t\t\t    ENTRER TON CHOIX:");
+
+    //}while(n!=0);
+    switch(n){
+        case 1 :{
+
+        break;
+        };
+        case 2 :{
+
+        break;
+        };
+        case 3 :{
+
+        break;
+        };
+        case 4 :{
+
+        break;
+        };
+        case 5 :{
+
+        break;
+        };
+        case 6 :{
+
+        break;
+        };
+        default :{};
+    };
+
+    return 0;
+}

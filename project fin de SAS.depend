@@ -1,0 +1,9 @@
+# depslib dependency file v1.0
+1759248001 source:c:\users\ycode\desktop\project fin de sas\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<math.h>
+	<time.h>
+	<ctype.h>
+
